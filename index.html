@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split-It — Split expenses with friends</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Set the theme before the page is drawn, so there is no flash
+    // of the wrong colours. Uses your saved choice, or your
+    // phone/computer setting the first time.
+    document.documentElement.setAttribute(
+      "data-theme",
+      localStorage.getItem("split-it-theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    );
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Split-It</h1>
+      <p>Split shared expenses and see who owes whom.</p>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">🌙 Dark mode</button>
+  </header>
+
+  <main class="container">
+    <!-- Balances: who gets money back and who owes money -->
+    <section class="card">
+      <h2>Balances</h2>
+      <div id="balances" class="balances"></div>
+      <h3>Settle up</h3>
+      <div id="suggestions" class="suggestions"></div>
+    </section>
+
+    <!-- Add people -->
+    <section class="card">
+      <h2>People</h2>
+      <form id="personForm" class="row">
+        <input id="personName" type="text" placeholder="Add a person, e.g. Aarav" autocomplete="off" />
+        <button class="primary" type="submit">Add person</button>
+      </form>
+      <div id="peopleList" class="people"></div>
+    </section>
+
+    <!-- Add an expense -->
+    <section class="card">
+      <h2>Add expense</h2>
+      <form id="expenseForm">
+        <label>
+          Title
+          <input id="expenseTitle" type="text" placeholder="e.g. Dinner" autocomplete="off" />
+        </label>
+        <label>
+          Amount (₹)
+          <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="e.g. 1200" />
+        </label>
+        <label>
+          Who paid?
+          <select id="expensePayer"></select>
+        </label>
+        <fieldset>
+          <legend>Split equally between</legend>
+          <div id="splitBetween" class="split-between"></div>
+        </fieldset>
+        <button class="primary" type="submit">Add expense</button>
+      </form>
+    </section>
+
+    <!-- Expense history -->
+    <section class="card">
+      <div class="row space-between">
+        <h2>Expenses</h2>
+        <div class="row">
+          <button id="demoBtn" type="button">Try demo data</button>
+          <button id="clearBtn" type="button" class="danger">Clear all</button>
+        </div>
+      </div>
+      <div id="expenseList" class="expenses"></div>
+    </section>
+  </main>
+
+  <footer>Split-It — built with HTML, CSS, and JavaScript.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

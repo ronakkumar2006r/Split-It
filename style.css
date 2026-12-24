@@ -1,0 +1,166 @@
+/* Split-It styles — black + purple theme */
+
+:root {
+  --bg: #09060f;
+  --bg-glow: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22), transparent 55%),
+             radial-gradient(circle at 85% 75%, rgba(88, 28, 135, 0.18), transparent 50%);
+  --card: #120d1d;
+  --card-elevated: #181127;
+  --text: #f3e8ff;
+  --muted: #a78bfa;
+  --border: rgba(167, 139, 250, 0.2);
+  --accent: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-text: #ffffff;
+  --danger: #f87171;
+  --positive: #34d399;
+  --negative: #fb7185;
+}
+
+html[data-theme="light"] {
+  --bg: #f5f3ff;
+  --bg-glow: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.12), transparent 55%);
+  --card: #ffffff;
+  --card-elevated: #faf5ff;
+  --text: #1e1035;
+  --muted: #6b5b95;
+  --border: #ddd6fe;
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-text: #ffffff;
+  --danger: #dc2626;
+  --positive: #059669;
+  --negative: #e11d48;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  background-image: var(--bg-glow);
+  color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(12, 8, 20, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .header {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.header h1 { margin: 0; color: #c084fc; }
+html[data-theme="light"] .header h1 { color: var(--accent); }
+.header p { margin: 4px 0 0; color: var(--muted); }
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.card h2 { margin-top: 0; }
+
+label { display: block; margin-bottom: 14px; font-weight: bold; }
+fieldset { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; }
+
+input, select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-elevated);
+  color: var(--text);
+  font-size: 16px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-hover);
+}
+
+button {
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-elevated);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { border-color: var(--accent-hover); }
+button.primary, .theme-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+button.primary:hover, .theme-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+button.danger { color: var(--danger); }
+
+.row { display: flex; gap: 10px; align-items: center; }
+.row input { margin-top: 0; }
+.space-between { justify-content: space-between; }
+
+.people, .split-between { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-elevated);
+  color: var(--text);
+}
+.split-between label { font-weight: normal; margin: 0; }
+.split-between input { width: auto; margin: 0 6px 0 0; }
+
+.balances, .suggestions, .expenses { display: grid; gap: 10px; }
+.balance, .suggestion, .expense {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(24, 17, 39, 0.55);
+}
+html[data-theme="light"] .balance,
+html[data-theme="light"] .suggestion,
+html[data-theme="light"] .expense {
+  background: var(--card-elevated);
+}
+.expense small { display: block; color: var(--muted); margin-top: 4px; }
+.positive { color: var(--positive); font-weight: bold; }
+.negative { color: var(--negative); font-weight: bold; }
+.muted { color: var(--muted); }
+
+footer { text-align: center; color: var(--muted); padding: 10px 20px 30px; }
+
+@media (max-width: 560px) {
+  .header { align-items: flex-start; }
+  .row { flex-wrap: wrap; }
+}
